@@ -1,4 +1,4 @@
-export const BRAND_NAME = "ثلاثية النمو";
+export const BRAND_NAME = "نمو ثلاثي";
 
 // Public contact details for families.
 export const WHATSAPP_NUMBER = "966548312204";

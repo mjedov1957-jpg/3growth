@@ -5,7 +5,7 @@
 - Keep /partners as the sole secondary page. Clinics and schools use the email configured in src/lib/site-config.ts.
 - Consultation calls to action use plain anchors to whatsappUrl() without a prefilled message or intermediary form; keep contact methods in a single column.
 - Keep the floating WhatsApp link on the physical right of the home page, independent of language. Use normal document scrolling.
-- The brand name is always ثلاثية النمو in both languages. Maintain the bilingual content dictionary and shared page metadata.
+- The Arabic brand name is always نمو ثلاثي in both languages. Maintain the bilingual content dictionary and shared page metadata.
 - Keep the owner-approved business verification badge in the shared footer; use the original third-party logo asset without replacing the site's favicon or inventing a verification URL.
 
 ## Source preservation
