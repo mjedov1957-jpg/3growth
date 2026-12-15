@@ -19,8 +19,17 @@ npm run dev
 ```sh
 npm test
 npm run lint
-npm run build
 npm run deploy:cloudflare
 ```
 
-ينتج البناء تطبيق Cloudflare Workers داخل `.output`. يتطلب النشر تسجيل الدخول إلى حساب Cloudflare وإعداده عبر Wrangler.
+ينتج بناء Cloudflare تطبيق Workers داخل `.output`. يتطلب النشر تسجيل الدخول إلى حساب Cloudflare وإعداده عبر Wrangler.
+
+## Firebase App Hosting
+
+يمكن بناء التطبيق لـFirebase App Hosting باستخدام:
+
+```sh
+npm run build:firebase
+```
+
+للنشر، أنشئ Backend في Firebase App Hosting واربط مستودع GitHub والفرع المطلوب من Firebase Console. يكتشف إعداد البناء تشغيله في Firebase ويختار preset المناسب تلقائيًا. يتطلب Firebase App Hosting خطة Blaze، وقد تُحتسب رسوم حسب الاستخدام. لا تحتاج إلى فرع مصدر منفصل للمنصتين؛ يمكن ربط نفس الفرع بكل منصة، ليبقى الكود موحدًا ويُبنى لكل منصة بإعدادها. الفرع هو نسخة/مسار من الكود، وليس زرًا يبدّل الاستضافة؛ وبعد ربط الخدمتين بالفرع نفسه يمكن تجربة الموقع على كل منصة بشكل مستقل.

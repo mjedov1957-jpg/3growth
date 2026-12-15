@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "build:cloudflare": "vite build --mode cloudflare",
+    "build:firebase": "vite build --mode firebase",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
-    "deploy:cloudflare": "nitro deploy --prebuilt",
+    "deploy:cloudflare": "npm run build:cloudflare && nitro deploy --prebuilt",
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
