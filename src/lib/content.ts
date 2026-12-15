@@ -134,6 +134,16 @@ const ar = {
     ],
     cta: "راسلنا بالبريد الإلكتروني",
     subject: "طلب تعاون من عيادة أو مدرسة",
+    form: {
+      title: "نموذج تواصل الشركاء",
+      organization: "اسم العيادة أو المدرسة",
+      contactName: "اسم مسؤول التواصل",
+      email: "البريد الإلكتروني",
+      message: "كيف يمكننا التعاون؟",
+      submit: "فتح البريد لإرسال الطلب",
+      privacyNote:
+        "سيُفتح تطبيق البريد لديك لإرسال الرسالة. لا ترفق بيانات الأطفال أو التقارير الطبية.",
+    },
     testNotice: "عنوان تجريبي فقط. يُرجى عدم إرسال بيانات الأطفال أو التقارير الطبية.",
   },
   journey: {
@@ -336,6 +346,16 @@ const en: Content = {
     ],
     cta: "Email our team",
     subject: "Collaboration inquiry from a clinic or school",
+    form: {
+      title: "Partner contact form",
+      organization: "Clinic or school name",
+      contactName: "Contact person",
+      email: "Email address",
+      message: "How can we collaborate?",
+      submit: "Open email to send inquiry",
+      privacyNote:
+        "Your email app will open to send this message. Do not include children’s details or medical records.",
+    },
     testNotice: "Test address only. Please do not send children’s details or medical records.",
   },
   journey: {

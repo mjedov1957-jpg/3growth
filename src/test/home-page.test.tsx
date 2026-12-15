@@ -77,6 +77,8 @@ describe("Home sections and referrals", () => {
       expect(mail.pathname).toBe(PARTNER_EMAIL);
       expect(mail.searchParams.get("subject")).toBe(c.partners.subject);
       expect(mail.searchParams.has("body")).toBe(false);
+      const bodyMail = new URL(partnerEmailUrl(c.partners.subject, "Clinic: Example"));
+      expect(bodyMail.searchParams.get("body")).toBe("Clinic: Example");
       const meta = pageHead(c.nav.services, c.specs.lead).meta;
       expect(meta[0]?.title).toBe(`${c.nav.services} | ${BRAND_NAME}`);
     }
