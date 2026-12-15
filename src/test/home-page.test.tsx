@@ -67,7 +67,7 @@ describe("Home sections and referrals", () => {
     });
   });
   it("uses the same Arabic brand and a mail link for organizations in both languages", () => {
-    expect(BRAND_NAME).toBe("نمو ثلاثي");
+    expect(BRAND_NAME).toBe("ثلاثية النمو");
     const logo = renderToStaticMarkup(<Logo />);
     expect(new DOMParser().parseFromString(logo, "text/html").body.textContent).toBe(BRAND_NAME);
     for (const c of Object.values(content)) {
