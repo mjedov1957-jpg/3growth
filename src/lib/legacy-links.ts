@@ -10,6 +10,7 @@ const destinations = new Map([
 export function legacyDestination(request: Request): string | undefined {
   if (request.method !== "GET" && request.method !== "HEAD") return;
   const url = new URL(request.url);
+  if (url.pathname === "/favicon.ico") return "/favicon.svg";
   const section = destinations.get(url.pathname.replace(/\/$/, ""));
   return section ? `/${url.search}#${section}` : undefined;
 }

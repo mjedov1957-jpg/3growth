@@ -1,11 +1,16 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createMemoryHistory, createRootRoute, createRouter, RouterProvider } from "@tanstack/react-router";
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+  RouterProvider,
+} from "@tanstack/react-router";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Specialties } from "@/components/site/HomeSections";
 import { Navbar } from "@/components/site/Navbar";
 import { ContactSection } from "@/components/site/ContactSection";
+import { Footer } from "@/components/site/Footer";
 import { FloatingWhatsApp } from "@/components/site/WhatsApp";
 import { Logo } from "@/components/site/Logo";
 import { content } from "@/lib/content";
@@ -22,7 +27,7 @@ afterEach(() => {
 
 describe("Home sections and referrals", () => {
   it("keeps one secondary destination for clinics and schools", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const router = createRouter({ routeTree });
     expect(Object.keys(router.routesByPath).sort()).toEqual(["/", "/partners"]);
   });
   it("redirects former page links to the same section and leaves partner and POST requests alone", () => {
@@ -40,6 +45,9 @@ describe("Home sections and referrals", () => {
     expect(legacyDestination(new Request("https://example.test/report-sample/?from=test"))).toBe(
       "/?from=test#report",
     );
+  });
+  it("redirects legacy ICO favicon requests to the project favicon", () => {
+    expect(legacyDestination(new Request("https://example.test/favicon.ico"))).toBe("/favicon.svg");
   });
   it("includes all six full cards with each icon and list of subspecialties", () => {
     const html = renderToStaticMarkup(
@@ -83,26 +91,59 @@ describe("Home sections and referrals", () => {
     expect(link).toHaveAttribute("href", whatsappUrl());
     expect(link?.querySelector("svg path")).toBeTruthy();
   });
-  it.each(["ar", "en"] as const)("opens consultation actions directly without a message in %s", async (lang) => {
-    window.localStorage.setItem("tg-lang", lang);
+  it("loads the business verification mark from the local public assets path", async () => {
     const root = createRootRoute({
-      component: () => <LangProvider><Navbar isPartners={false} /><ContactSection /></LangProvider>,
+      component: () => (
+        <LangProvider>
+          <Footer isPartners={false} />
+        </LangProvider>
+      ),
     });
-    const router = createRouter({ routeTree: root, history: createMemoryHistory({ initialEntries: ["/"] }) });
+    const router = createRouter({
+      routeTree: root,
+      history: createMemoryHistory({ initialEntries: ["/"] }),
+    });
     await router.load();
     const { container } = render(<RouterProvider router={router} />);
-    const c = content[lang];
-    const action = await screen.findByRole("link", { name: c.nav.cta });
-    expect(action).toHaveAttribute("href", "https://wa.me/966548312204");
-    fireEvent.click(screen.getByRole("button", { name: lang === "ar" ? "القائمة" : "Menu" }));
-    const actions = screen.getAllByRole("link", { name: c.nav.cta });
-    expect(actions).toHaveLength(2);
-    for (const link of actions) {
-      expect(link).toHaveAttribute("href", whatsappUrl());
-      expect(new URL(link.getAttribute("href")!).search).toBe("");
-    }
-    expect(container.querySelector("form")).toBeNull();
-    expect(container.querySelector("input, select, textarea")).toBeNull();
-    window.localStorage.removeItem("tg-lang");
+
+    expect(container.querySelector("img")).toHaveAttribute(
+      "src",
+      "/assets/saudi-business-center-logo.svg",
+    );
   });
+  it.each(["ar", "en"] as const)(
+    "opens consultation actions directly without a message in %s",
+    async (lang) => {
+      const root = createRootRoute({
+        component: () => (
+          <LangProvider>
+            <Navbar isPartners={false} />
+            <ContactSection />
+          </LangProvider>
+        ),
+      });
+      const router = createRouter({
+        routeTree: root,
+        history: createMemoryHistory({ initialEntries: ["/"] }),
+      });
+      await router.load();
+      const { container } = render(<RouterProvider router={router} />);
+      if (lang === "en") {
+        fireEvent.click(screen.getByRole("button", { name: "Switch to English" }));
+      }
+      const c = content[lang];
+      const action = await screen.findByRole("link", { name: c.nav.cta });
+      expect(action).toHaveAttribute("href", "https://wa.me/966548312204");
+      expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: lang === "ar" ? "القائمة" : "Menu" }));
+      const actions = screen.getAllByRole("link", { name: c.nav.cta });
+      expect(actions).toHaveLength(2);
+      for (const link of actions) {
+        expect(link).toHaveAttribute("href", whatsappUrl());
+        expect(new URL(link.getAttribute("href")!).search).toBe("");
+      }
+      expect(container.querySelector("form")).toBeNull();
+      expect(container.querySelector("input, select, textarea")).toBeNull();
+    },
+  );
 });

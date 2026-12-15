@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppMark } from "./WhatsApp";
 import { useLang } from "@/lib/i18n";
-import { CONTACT_EMAIL, whatsappUrl } from "@/lib/site-config";
+import { whatsappUrl } from "@/lib/site-config";
 
 export function ContactSection() {
   const { lang } = useLang();
@@ -24,12 +24,6 @@ export function ContactSection() {
               <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
                 <WhatsAppMark />
                 {ar ? "تواصل عبر واتساب" : "WhatsApp"}
-              </a>
-            </Button>
-            <Button asChild variant="outline" className="h-auto whitespace-normal py-3">
-              <a href={`mailto:${CONTACT_EMAIL}`}>
-                <Mail aria-hidden="true" />
-                <span dir="ltr" className="wrap-anywhere">{CONTACT_EMAIL}</span>
               </a>
             </Button>
           </div>

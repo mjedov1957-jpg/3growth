@@ -1,18 +1,16 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { MotionConfig } from "framer-motion";
 import { LangProvider } from "../lib/i18n";
 import { Navbar } from "../components/site/Navbar";
@@ -44,9 +42,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -79,7 +74,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -130,23 +125,19 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   const isPartners = useLocation({
     select: (location) => location.pathname.replace(/\/$/, "") === "/partners",
   });
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <LangProvider>
-        <MotionConfig reducedMotion="user">
-          <Navbar isPartners={isPartners} />
-          <main id="main">
-            <Outlet />
-          </main>
-          <Footer isPartners={isPartners} />
-        </MotionConfig>
-      </LangProvider>
-    </QueryClientProvider>
+    <LangProvider>
+      <MotionConfig reducedMotion="user">
+        <Navbar isPartners={isPartners} />
+        <main id="main">
+          <Outlet />
+        </main>
+        <Footer isPartners={isPartners} />
+      </MotionConfig>
+    </LangProvider>
   );
 }

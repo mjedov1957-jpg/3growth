@@ -10,7 +10,6 @@ import {
 } from "@/lib/site-config";
 import { Logo } from "./Logo";
 import { WhatsAppMark } from "./WhatsApp";
-import businessCenterLogo from "@/assets/saudi-business-center-logo.svg.asset.json";
 
 export function Footer({ isPartners }: { isPartners: boolean }) {
   const { c, lang } = useLang();
@@ -83,26 +82,26 @@ export function Footer({ isPartners }: { isPartners: boolean }) {
       </div>
       <div className="border-t border-background/15">
         <div className="mx-auto flex max-w-[1240px] flex-col items-start gap-5 px-6 py-7 pr-22 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-background/75">
-          © {new Date().getFullYear()}{" "}
-          <bdi dir="rtl" lang="ar">
-            {BRAND_NAME}
-          </bdi>{" "}
-          · {c.footer.rights}
-        </p>
-        <div className="flex shrink-0 flex-col items-center gap-2 rounded-xl bg-background px-4 py-3 text-primary">
-          <img
-            src={businessCenterLogo.url}
-            alt={ar ? "المركز السعودي للأعمال" : "Saudi Business Center"}
-            width={201}
-            height={50}
-            loading="lazy"
-            className="h-auto w-[161px]"
-          />
-          <span className="text-center text-xs font-medium">
-            {ar ? "موثّق لدى المركز السعودي للأعمال" : "Verified by the Saudi Business Center"}
-          </span>
-        </div>
+          <p className="text-sm text-background/75">
+            © {new Date().getFullYear()}{" "}
+            <bdi dir="rtl" lang="ar">
+              {BRAND_NAME}
+            </bdi>{" "}
+            · {c.footer.rights}
+          </p>
+          <div className="flex shrink-0 flex-col items-center gap-2 rounded-xl bg-background px-4 py-3 text-primary">
+            <img
+              src="/assets/saudi-business-center-logo.svg"
+              alt={ar ? "المركز السعودي للأعمال" : "Saudi Business Center"}
+              width={201}
+              height={50}
+              loading="lazy"
+              className="h-auto w-[161px]"
+            />
+            <span className="text-center text-xs font-medium">
+              {ar ? "موثّق لدى المركز السعودي للأعمال" : "Verified by the Saudi Business Center"}
+            </span>
+          </div>
         </div>
       </div>
     </footer>

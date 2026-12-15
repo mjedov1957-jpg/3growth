@@ -3,8 +3,6 @@ export const BRAND_NAME = "ثلاثية النمو";
 // Public contact details for families.
 export const WHATSAPP_NUMBER = "966548312204";
 export const CONTACT_NUMBER = "+966548312204";
-// Placeholder for testing only; not a working inbox.
-export const CONTACT_EMAIL = "contact@example.com";
 export const REGISTRATION_NUMBER = "7043232970";
 // Test inbox for organizations only. Replace this address before launch.
 export const PARTNER_EMAIL: string = "partners@example.com";

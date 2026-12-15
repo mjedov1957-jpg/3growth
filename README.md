@@ -1,29 +1,26 @@
-# Welcome to your Lovable project
+# ثلاثية النمو
 
-This project was built with [Lovable](https://lovable.dev).
+موقع ثلاثية النمو للتأهيل والاستشارات. مبني باستخدام TanStack Start وReact وTypeScript وTailwind CSS، ويُبنى للنشر على Cloudflare Workers.
 
-## Build with Lovable
+الموقع صفحة تعريفية فقط: لا يستخدم ذكاءً اصطناعيًا أو قاعدة بيانات أو تحليلات، ولا يحفظ تفضيل اللغة أو بيانات الزوار. التواصل العائلي يفتح WhatsApp، ورابط المؤسسات يفتح تطبيق البريد الافتراضي مع موضوع جاهز؛ يكتب المستخدم الرسالة ويرسلها من بريده، ولا تُرسل البيانات إلى خادم الموقع.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## المتطلبات
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- Node.js 20.19+ (or 22.12+)
+- npm
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
 
-## Built with
+## التحقق والبناء والنشر
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```sh
+npm test
+npm run lint
+npm run build
+npm run deploy:cloudflare
+```
+
+ينتج البناء تطبيق Cloudflare Workers داخل `.output`. يتطلب النشر تسجيل الدخول إلى حساب Cloudflare وإعداده عبر Wrangler.

@@ -13,14 +13,8 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("ar");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("tg-lang");
-    if (saved === "en" || saved === "ar") setLang(saved);
-  }, []);
-
-  useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    window.localStorage.setItem("tg-lang", lang);
   }, [lang]);
 
   return (
